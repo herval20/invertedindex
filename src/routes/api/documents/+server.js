@@ -10,6 +10,7 @@ function tokenize(text) {
         .filter(word => word.length > 2); // sehr kurze Wörter ignorieren
 }
 
+
 // POST → neues Dokument speichern und Index erstellen
 export async function POST({ request }) {
 
@@ -26,9 +27,12 @@ export async function POST({ request }) {
         [title, text]
     );
 
+
+
+    // Datenbank gibt Ergebnis zurück -> insertId ist die ID des neuen Dokuments
     const docId = result.insertId;
 
-    // Wörter aus dem Text extrahieren
+    // Text zerlegt
     const words = tokenize(text);
 
     // Wort-Häufigkeit zählen
